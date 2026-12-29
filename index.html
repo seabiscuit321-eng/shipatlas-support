@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>船舶图解词典 · ShipAtlas 3D — 技术支持 / Support</title>
+  <meta name="description" content="Official support and privacy policy for ShipAtlas 3D (船舶图解词典)." />
+  <style>
+    :root {
+      --bg: #f2f7f8;
+      --surface: #ffffff;
+      --surface-soft: #eaf3f4;
+      --ink: #0f2533;
+      --muted: #526a79;
+      --line: rgba(15, 37, 51, 0.10);
+      --brand: #0a7a82;
+      --brand-deep: #073047;
+      --brand-glow: #18a5aa;
+      --accent: #e58e26;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(7, 48, 71, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #081822;
+        --surface: #0f2634;
+        --surface-soft: #143243;
+        --ink: #ebf4f7;
+        --muted: #9eb6c4;
+        --line: rgba(235, 244, 247, 0.12);
+        --brand: #2bb9bf;
+        --brand-deep: #041520;
+        --brand-glow: #4dd0d5;
+        --shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, #06283b 0%, #0b5263 58%, #0f858a 100%);
+      color: #fff;
+      padding: 28px 20px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -90px -10%;
+      height: 180px;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.12), transparent 70%);
+      pointer-events: none;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.2px;
+      color: rgba(255,255,255,0.95);
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      color: rgba(255,255,255,0.88);
+      font-size: 14px;
+    }
+    .nav-link:hover { color: #fff; text-decoration: none; }
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      padding: 3px;
+      backdrop-filter: blur(8px);
+    }
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      color: rgba(255,255,255,0.86);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .lang-toggle button.active {
+      background: #fff;
+      color: #073047;
+    }
+
+    .hero-body {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .app-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.24), rgba(255,255,255,0.08));
+      border: 1px solid rgba(255,255,255,0.32);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4.2vw, 38px);
+      line-height: 1.2;
+      letter-spacing: -0.3px;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 620px;
+      color: rgba(255,255,255,0.88);
+      font-size: 16px;
+    }
+
+    /* Main */
+    main {
+      max-width: 880px;
+      margin: -34px auto 56px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stat .num {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--brand);
+      line-height: 1.2;
+    }
+    .stat .label {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 26px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h2 .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--brand);
+      flex-shrink: 0;
+    }
+    .card p { margin: 0 0 12px; color: var(--ink); }
+    .card p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); font-size: 14px; }
+
+    /* Contact box */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+      align-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 10px;
+    }
+    .mail-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .mail-btn:hover { text-decoration: none; opacity: 0.92; transform: translateY(-1px); }
+
+    /* FAQ */
+    details {
+      border-top: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    details:first-of-type { border-top: 0; padding-top: 4px; }
+    details:last-of-type { padding-bottom: 2px; }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 15.5px;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+    details[open] summary::after { content: "−"; }
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* Privacy bullets */
+    ul.clean {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    ul.clean li { margin-bottom: 8px; }
+
+    /* Language visibility */
+    body[data-lang="zh"] [data-en] { display: none; }
+    body[data-lang="en"] [data-zh] { display: none; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 8px 20px 40px;
+    }
+
+    @media (max-width: 680px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .card { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body data-lang="zh">
+  <header class="hero">
+    <div class="container">
+      <div class="topbar">
+        <div class="brand">
+          <span data-zh>船舶图解词典 · ShipAtlas 3D</span>
+          <span data-en>ShipAtlas 3D · 船舶图解词典</span>
+        </div>
+        <div class="nav-right">
+          <a class="nav-link" href="#faq"><span data-zh>常见问题</span><span data-en>FAQ</span></a>
+          <a class="nav-link" href="#contact"><span data-zh>联系支持</span><span data-en>Contact</span></a>
+          <a class="nav-link" href="#privacy"><span data-zh>隐私政策</span><span data-en>Privacy</span></a>
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
+            <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-body">
+        <div class="app-badge" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+            <path d="M24 6v28" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M16 14h16" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="24" cy="9" r="3" stroke="#fff" stroke-width="2.6"/>
+            <path d="M10 27c0 8.5 6.3 14 14 14s14-5.5 14-14" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M8 28l3-3 3 3M34 28l3-3 3 3" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>
+            <span data-zh>船舶图解词典 · 技术支持</span>
+            <span data-en>ShipAtlas 3D · Support</span>
+          </h1>
+          <p>
+            <span data-zh>离线 3D 交互式船舶结构图鉴与航海中英词典。如在使用、购买恢复或术语反馈中遇到任何问题，欢迎随时联系我们。</span>
+            <span data-en>Offline interactive 3D ship structure atlas and bilingual marine engineering dictionary. Reach out anytime for help, purchase restoration, or feedback.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="App overview">
+      <div class="stat">
+        <div class="num">495</div>
+        <div class="label"><span data-zh>套 3D 设备与分区</span><span data-en>3D Assemblies</span></div>
+      </div>
+      <div class="stat">
+        <div class="num">3,980</div>
+        <div class="label"><span data-zh>个可点选部件</span><span data-en>Tappable Parts</span></div>
+      </div>
+      <div class="stat">
+        <div class="num">135</div>
+        <div class="label"><span data-zh>项机械运转动画</span><span data-en>Live Animations</span></div>
+      </div>
+      <div class="stat">
+        <div class="num">830</div>
+        <div class="label"><span data-zh>条航海词典义项</span><span data-en>Dictionary Entries</span></div>
+      </div>
+    </section>
+
+    <section class="card" id="contact">
+      <h2><span class="dot"></span><span data-zh>联系技术支持</span><span data-en>Contact Support</span></h2>
+      <p>
+        <span data-zh>我们通常会在 1–3 个工作日内回复邮件。反馈问题时，如能附上机型、iOS / macOS 版本以及对应设备名称，将有助于我们更快定位。</span>
+        <span data-en>We typically reply within 1–3 business days. Please include your device model, OS version, and the assembly/part name if you are reporting an issue.</span>
+      </p>
+      <div class="contact-grid">
+        <div>
+          <div style="font-weight: 700; font-size: 16px;">
+            <span data-zh>官方支持邮箱</span>
+            <span data-en>Support Email</span>
+          </div>
+          <div class="muted" style="margin-top: 4px;">
+            <a href="mailto:chenweijun317480@163.com">chenweijun317480@163.com</a>
+          </div>
+        </div>
+        <a class="mail-btn" href="mailto:chenweijun317480@163.com?subject=ShipAtlas%203D%20Support">
+          <span data-zh>发送邮件联系我们</span>
+          <span data-en>Email Support</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card" id="faq">
+      <h2><span class="dot"></span><span data-zh>常见问题 (FAQ)</span><span data-en>Frequently Asked Questions</span></h2>
+
+      <details open>
+        <summary>
+          <span data-zh>换机或重装后，如何恢复已购买的完整版？</span>
+          <span data-en>How do I restore my Pro purchase on a new device?</span>
+        </summary>
+        <p>
+          <span data-zh>请确认登录的是当初购买所用的同一个 Apple ID，打开 App 进入右上角/工具栏的「解锁完整版」页面，点击底部的「恢复购买」即可免费恢复。本 App 完整版为一次性买断（非消耗型内购），并支持家庭共享。</span>
+          <span data-en>Make sure you are signed in with the same Apple ID used for the original purchase. Open the “Unlock ShipAtlas Pro” sheet in the app and tap “Restore Purchases.” ShipAtlas Pro is a one-time non-consumable purchase with Family Sharing enabled.</span>
+        </p>
+      </details>
+
+      <details>
+        <summary>
+          <span data-zh>在海上没有网络时可以正常使用吗？</span>
+          <span data-en>Does the app work completely offline at sea?</span>
+        </summary>
+        <p>
+          <span data-zh>可以。全部 3D 模型、航海词典数据与中英文语音朗读均已内置于本地，无需网络连接即可浏览、拆解、查询与测验。仅在购买或恢复内购时需要连接 App Store。</span>
+          <span data-en>Yes. All 3D models, dictionary entries, and speech pronunciation work 100% offline. An internet connection is only needed when purchasing or restoring Pro via the App Store.</span>
+        </p>
+      </details>
+
+      <details>
+        <summary>
+          <span data-zh>免费版包含哪些内容？</span>
+          <span data-en>What is included in the free version?</span>
+        </summary>
+        <p>
+          <span data-zh>免费版可完整体验 7 套核心 3D 模型（含全船总览、主机单缸拆解、发电机拆解等）及基础查词、朗读与拆解操作；一次性解锁完整版后可永久访问全部 495 套设备模型与完整学习功能，无订阅、无广告。</span>
+          <span data-en>You can freely explore 7 core 3D assemblies—including the full-ship overview, main engine cutaway, and generator cutaway—along with core dictionary and explode tools. A one-time Pro unlock permanently opens all 495 assemblies with no subscription and no ads.</span>
+        </p>
+      </details>
+
+      <details>
+        <summary>
+          <span data-zh>如何切换简体中文、繁體中文和 English？</span>
+          <span data-en>How do I switch between English, Simplified, and Traditional Chinese?</span>
+        </summary>
+        <p>
+          <span data-zh>在 App 顶部工具栏点击语言切换按钮（简 / 繁 / EN），界面、部件标注、详情卡片与词典释义会即时切换。</span>
+          <span data-en>Tap the language switcher button (简 / 繁 / EN) in the top toolbar to switch the interface, part labels, callout bubbles, and dictionary view immediately.</span>
+        </p>
+      </details>
+
+      <details>
+        <summary>
+          <span data-zh>发现了更贴合实船叫法的术语或模型建议怎么办？</span>
+          <span data-en>I spotted a terminology improvement or want to suggest a model.</span>
+        </summary>
+        <p>
+          <span data-zh>非常欢迎海员、轮机员与航海院校老师来信指正！请在邮件中说明设备编号/名称、当前显示的词条以及建议用法，我们会在后续版本持续校对完善。</span>
+          <span data-en>Feedback from seafarers, engineers, and maritime instructors is always welcome! Email us the assembly/part code, the current label, and your suggested phrasing so we can refine future updates.</span>
+        </p>
+      </details>
+    </section>
+
+    <section class="card" id="privacy">
+      <h2><span class="dot"></span><span data-zh>隐私政策 (Privacy Policy)</span><span data-en>Privacy Policy</span></h2>
+      <p class="muted">
+        <span data-zh>生效日期：2026 年 12 月 29 日 · 适用于《船舶图解词典》（ShipAtlas 3D）</span>
+        <span data-en>Effective Date: December 29, 2026 · Applies to ShipAtlas 3D (船舶图解词典)</span>
+      </p>
+      <ul class="clean">
+        <li>
+          <span data-zh><strong>不收集个人数据：</strong>本 App 无需注册账号，不收集、不上传、不存储您的姓名、位置、通讯录、设备标识符或使用行为日志。</span>
+          <span data-en><strong>No Personal Data Collected:</strong> The app requires no account and does not collect, upload, or store your name, location, contacts, device identifiers, or analytics.</span>
+        </li>
+        <li>
+          <span data-zh><strong>无第三方追踪与广告：</strong>本 App 不集成任何第三方广告 SDK、统计追踪工具或数据经纪服务。</span>
+          <span data-en><strong>No Ads or Third-Party Tracking:</strong> ShipAtlas 3D contains no ads, no third-party analytics SDKs, and no tracking technologies.</span>
+        </li>
+        <li>
+          <span data-zh><strong>本地存储：</strong>语言偏好、部件收藏与学习进度仅保存在您的设备本地。</span>
+          <span data-en><strong>Local Storage Only:</strong> Your language preference, bookmarks, and study settings are stored exclusively on your device.</span>
+        </li>
+        <li>
+          <span data-zh><strong>应用内购买：</strong>完整版解锁通过 Apple App Store（StoreKit 2）完成，付款信息由 Apple 直接处理，我们不会接触或保存您的支付信息。</span>
+          <span data-en><strong>In-App Purchases:</strong> Purchases are processed securely by Apple through StoreKit 2. We never receive or store your payment information.</span>
+        </li>
+        <li>
+          <span data-zh><strong>联系我们：</strong>如对本隐私政策有任何疑问，请发邮件至 <a href="mailto:chenweijun317480@163.com">chenweijun317480@163.com</a>。</span>
+          <span data-en><strong>Contact:</strong> If you have questions about this Privacy Policy, email <a href="mailto:chenweijun317480@163.com">chenweijun317480@163.com</a>.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="dot"></span><span data-zh>免责声明</span><span data-en>Disclaimer</span></h2>
+      <p class="muted">
+        <span data-zh>本 App 中的部分内部结构与剖切示例为通用教学构造示意，不代表特定厂家的商业机型或实船认证图纸，仅用于航海学习与专业术语参考，不构成实船操作、检修或安全认证依据。</span>
+        <span data-en>Certain internal cutaways and assemblies in ShipAtlas 3D are generic educational illustrations and do not represent certified drawings of specific commercial manufacturers. They are intended for study and terminology reference only.</span>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 船舶图解词典 · ShipAtlas 3D &nbsp;|&nbsp;
+    <a href="privacy.html"><span data-zh>独立隐私政策页</span><span data-en>Standalone Privacy Policy</span></a>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.setAttribute("data-lang", lang);
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.getElementById("btn-zh").classList.toggle("active", lang === "zh");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      try { localStorage.setItem("shipatlas_support_lang", lang); } catch (e) {}
+    }
+    (function init() {
+      let lang = "zh";
+      try {
+        const saved = localStorage.getItem("shipatlas_support_lang");
+        if (saved === "zh" || saved === "en") lang = saved;
+        else if ((navigator.language || "").toLowerCase().startsWith("en")) lang = "en";
+      } catch (e) {}
+      if (location.search.includes("lang=en")) lang = "en";
+      if (location.search.includes("lang=zh")) lang = "zh";
+      setLang(lang);
+    })();
+  </script>
+</body>
+</html>
